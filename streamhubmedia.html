@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>StreamHub Media — Digital Membership & Software Access</title>
+  <meta name="description" content="StreamHub Media — Access premium digital tools, tutorials, and private content. Monthly and annual memberships with secure checkout." />
+  <meta name="keywords" content="digital membership, software access, media consulting, subscription" />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+  <style>
+    :root{--accent:#2563eb;--muted:#6b7280;--bg:#f8fafc;--card:#ffffff;--radius:12px}
+    *{box-sizing:border-box}
+    body{font-family:Inter,ui-sans-serif,system-ui, -apple-system, 'Segoe UI', Roboto; margin:0; background:var(--bg); color:#0f172a}
+    header{background:linear-gradient(90deg,#ffffff, #f1f5f9);border-bottom:1px solid #e6eef7}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700}
+    .nav-links{display:flex;gap:14px}
+    a{color:inherit;text-decoration:none}
+    .btn{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;text-decoration:none}
+    main{padding:36px 0}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+    h1{font-size:28px;margin:0 0 8px}
+    p.lead{color:var(--muted);margin:0 0 16px}
+    .features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+    .feature{padding:12px;border-radius:10px;border:1px solid #eef2ff;background:#fff}
+    .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .plan{padding:16px;border-radius:12px;border:1px solid #e6eef7}
+    footer{padding:28px 0;color:var(--muted)}
+    form input, form textarea, .select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef7;margin-top:8px}
+    .small{font-size:13px;color:var(--muted)}
+    nav a:hover{opacity:0.9}
+    /* responsive */
+    @media (max-width:900px){.hero{grid-template-columns:1fr}.pricing-grid{grid-template-columns:1fr}}
+    /* simple page router */
+    .page{display:none}
+    .page.active{display:block}
+    .legal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .table{width:100%;border-collapse:collapse}
+    .table th,.table td{border:1px solid #eef2ff;padding:8px;text-align:left}
+  </style>
+  <script>
+    // Very small router for single-file multi-page site
+    function navigate(page){
+      document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+      const el = document.getElementById(page);
+      if(el) el.classList.add('active');
+      history.replaceState(null,'', '#'+page);
+      // simple focus
+      window.scrollTo(0,0);
+    }
+    window.addEventListener('DOMContentLoaded', ()=>{
+      const hash = location.hash.replace('#','') || 'home';
+      navigate(hash);
+      document.querySelectorAll('[data-nav]').forEach(a=>a.addEventListener('click', e=>{e.preventDefault();navigate(a.dataset.nav)}));
+      // contact form handler
+      document.getElementById('contactForm')?.addEventListener('submit', e=>{
+        e.preventDefault();
+        alert('Thank you — your message has been recorded. Replace this handler with your backend or email integration.');
+        e.target.reset();
+      });
+      document.getElementById('checkoutForm')?.addEventListener('submit', e=>{
+        e.preventDefault();
+        alert('Checkout simulated. Replace with your payment provider integration (Stripe/High-risk gateway/Crypto).');
+      });
+    })
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="6" fill="#2563EB"/><path d="M7 15h10v-2H7v2zm0-4h10V9H7v2z" fill="#fff"/></svg> <span>StreamHub Media</span></div>
+      <nav class="nav-links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#services" data-nav="services">Services</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+        <a class="btn" href="#checkout" data-nav="checkout">Get Access</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Home -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <div>
+          <div class="card">
+            <h1>Access premium digital tools & private content</h1>
+            <p class="lead">StreamHub Media provides subscription access to private media resources, premium tutorials, and software-related services for professionals and enthusiasts. Secure monthly and annual plans available.</p>
+            <div class="features">
+              <div class="feature"><strong>Secure subscriptions</strong><div class="small">Recurring billing with automated access</div></div>
+              <div class="feature"><strong>Member dashboard</strong><div class="small">Manage account, billing, and content access</div></div>
+              <div class="feature"><strong>24/7 support</strong><div class="small">Priority email and ticket support for members</div></div>
+              <div class="feature"><strong>Business-grade security</strong><div class="small">Data protection and clear refund policies</div></div>
+            </div>
+            <div style="margin-top:16px;"><a class="btn" href="#checkout" data-nav="checkout">Start free trial</a></div>
+          </div>
+        </div>
+        <aside>
+          <div class="card">
+            <h3 style="margin-top:0">Plans</h3>
+            <div class="pricing-grid">
+              <div class="plan">
+                <h4>Monthly</h4>
+                <div class="small">Auto-renews monthly</div>
+                <div style="font-size:20px;font-weight:700;margin-top:8px">$14 / month</div>
+                <p class="small">Best for short-term access</p>
+              </div>
+              <div class="plan">
+                <h4>Quarterly</h4>
+                <div class="small">Save 10% vs monthly</div>
+                <div style="font-size:20px;font-weight:700;margin-top:8px">$38 / 3 months</div>
+              </div>
+              <div class="plan">
+                <h4>Annual</h4>
+                <div class="small">Most popular — Save 20%</div>
+                <div style="font-size:20px;font-weight:700;margin-top:8px">$135 / year</div>
+              </div>
+            </div>
+            <div style="margin-top:12px" class="small">All plans include member dashboard and priority support.</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="page">
+      <div class="card">
+        <h2>Services & Offerings</h2>
+        <p class="small">We offer the following digital products and professional services designed for media professionals and content creators.</p>
+        <ul>
+          <li><strong>Digital Membership Access</strong> — Secure access to private resources and tools through our member portal.</li>
+          <li><strong>Software & Licensing</strong> — Time-limited access licenses to proprietary utilities and integrations.</li>
+          <li><strong>Consulting & Onboarding</strong> — Media systems consulting, onboarding, and technical setup support.</li>
+          <li><strong>Tutorial Packs</strong> — Premium step-by-step learning content and guides.</li>
+        </ul>
+        <p class="small">Note: Customers receive access credentials via secure email after successful payment. We maintain clear terms of service and refund policies for all purchases.</p>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="page">
+      <div class="card">
+        <h2>Pricing & Billing</h2>
+        <p class="small">Billing is handled by a secure payment processor. Subscriptions auto-renew until canceled. Customers can manage or cancel subscriptions via their account dashboard or by contacting support.</p>
+        <table class="table" aria-label="pricing table">
+          <thead><tr><th>Plan</th><th>Billing</th><th>Price</th></tr></thead>
+          <tbody>
+            <tr><td>Monthly</td><td>Auto-renew</td><td>$14</td></tr>
+            <tr><td>Quarterly</td><td>Auto-renew</td><td>$38</td></tr>
+            <tr><td>Annual</td><td>Auto-renew</td><td>$135</td></tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin-top:16px">Sample Invoice</h3>
+        <div class="card small">
+          <div><strong>Invoice</strong></div>
+          <div>Customer: [Name]</div>
+          <div>Service: Digital Membership — Annual</div>
+          <div>Amount: $135</div>
+          <div>Billing: Auto-renew</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Checkout (simulation) -->
+    <section id="checkout" class="page">
+      <div class="card">
+        <h2>Secure Checkout</h2>
+        <p class="small">This checkout form is a placeholder. Replace with your payment provider integration (hosted checkout or API). Do not include any restricted or illegal product wording on this page.</p>
+        <form id="checkoutForm">
+          <label>Full name <input name="name" required></label>
+          <label>Email <input name="email" type="email" required></label>
+          <label>Plan<select name="plan" class="select"><option value="monthly">Monthly - $14</option><option value="quarterly">Quarterly - $38</option><option value="annual">Annual - $135</option></select></label>
+          <div style="margin-top:10px">
+            <!-- Placeholder for payment widget (Stripe/processor) -->
+            <button class="btn">Proceed to payment</button>
+          </div>
+        </form>
+        <div class="small" style="margin-top:10px">Payment descriptor (appears on bank statement): <strong>STREAMHUB MEDIA</strong></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="page">
+      <div class="card">
+        <h2>About StreamHub Media</h2>
+        <p class="small">StreamHub Media is a digital membership platform providing curated tools, tutorials and private resources to media professionals. We operate under the company name <strong>StreamHub Media Ltd</strong>. For compliance and support questions, contact our team using the contact details provided.</p>
+        <h4>Business Information</h4>
+        <div class="small">
+          Company: StreamHub Media Ltd<br>
+          Business type: Digital media subscriptions & software access<br>
+          Support: support@streamhubmedia.example<br>
+          Address: [Replace with your legal business address]
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="page">
+      <div class="card">
+        <h2>Contact & Support</h2>
+        <p class="small">Questions about billing, refunds or account access? Please use the form below.</p>
+        <form id="contactForm">
+          <label>Full name <input name="name" required></label>
+          <label>Email <input name="email" type="email" required></label>
+          <label>Message <textarea name="message" rows="5" required></textarea></label>
+          <div style="margin-top:10px"><button class="btn">Send message</button></div>
+        </form>
+        <div style="margin-top:12px" class="small">Support hours: Mon–Fri 9:00–18:00 (local time). Response time within 24–48 hours.</div>
+      </div>
+    </section>
+
+    <!-- Legal pages -->
+    <section id="legal" class="page">
+      <div class="card">
+        <h2>Terms, Privacy & Refunds</h2>
+        <div class="legal-grid">
+          <div>
+            <h3>Terms of Service</h3>
+            <p class="small">Users who purchase subscriptions agree to our terms. Subscriptions auto-renew until canceled. Accounts may be suspended for violations of our policies. We reserve the right to modify service features with notice to customers.</p>
+          </div>
+          <div>
+            <h3>Privacy Policy</h3>
+            <p class="small">We collect essential customer data to provide subscriptions, process payments, and for fraud prevention. We do not share personal data with third parties except as required for payment processing and legal compliance.</p>
+          </div>
+        </div>
+        <h3 style="margin-top:12px">Refund Policy</h3>
+        <p class="small">Customers may request a refund within 7 days of purchase for annual plans if they have not used the service. Refunds are processed through the original payment method and may take up to 10 business days.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="page">
+      <div class="card">
+        <h2>FAQ</h2>
+        <div>
+          <strong>How do I cancel?</strong>
+          <div class="small">You can cancel auto-renew from your account dashboard or contact support.</div>
+        </div>
+        <div style="margin-top:8px">
+          <strong>How do I get access after payment?</strong>
+          <div class="small">Access credentials are emailed within 1 hour of confirmed payment.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div class="small">© <span id="year"></span> StreamHub Media Ltd — All rights reserved.</div>
+        <div class="small">Registered address: [Replace with legal address] • Support: support@streamhubmedia.example</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- Structured data to help processor reviewers see business intent -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Organization",
+    "name":"StreamHub Media Ltd",
+    "url":"https://example.com",
+    "logo":"https://example.com/logo.png",
+    "contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@streamhubmedia.example","telephone":"[Replace phone]"}]
+  }
+  </script>
+</body>
+</html>
